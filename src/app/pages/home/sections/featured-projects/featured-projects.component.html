@@ -1,0 +1,22 @@
+<section class="cg-section cg-selected-work">
+  <div class="cg-container">
+    <app-section-heading
+      heading="Selected Work"
+      supportingText="A selection of products and systems I've designed and built."
+    ></app-section-heading>
+
+    <div class="cg-selected-work__list">
+      <app-project-card
+        *ngFor="let project of projects; let i = index"
+        [project]="project"
+        [reversed]="i % 2 === 1"
+      ></app-project-card>
+    </div>
+
+    <div class="cg-selected-work__all">
+      <a routerLink="/projects" class="cg-btn cg-btn-secondary">
+        View All Projects <span class="cg-btn-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+.cg-page-heading {
+  margin: 12px 0 12px;
+}
+
+.cg-page-support {
+  max-width: 560px;
+  margin-bottom: 32px;
+}
+
+.cg-projects__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.cg-filter {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.cg-filter--active {
+  background: var(--brand-gradient);
+  color: #fff;
+  border-color: transparent;
+}
+
+.cg-filter:hover:not(.cg-filter--active) {
+  border-color: var(--brand-primary);
+  color: var(--text-primary);
+}

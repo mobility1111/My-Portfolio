@@ -1,0 +1,25 @@
+﻿<article class="cg-project" [class.cg-project--reversed]="reversed" appRevealOnScroll>
+  <a [routerLink]="project.caseStudyRoute" class="cg-project__media">
+    <img [src]="project.image" [alt]="project.name" loading="lazy" class="cg-project__image" [class.cg-project__image--portrait]="project.orientation === 'portrait'" />
+    <span *ngIf="project.status === 'in-development'" class="cg-project__status">In Development</span>
+  </a>
+
+  <div class="cg-project__content">
+    <p class="cg-label">{{ project.category }}</p>
+    <h3 class="cg-h3">{{ project.name }}</h3>
+    <p class="cg-body">{{ project.description }}</p>
+
+    <div class="cg-project__tags">
+      <app-technology-badge *ngFor="let tech of project.technologies" [label]="tech"></app-technology-badge>
+    </div>
+
+    <div class="cg-project__links">
+      <a [routerLink]="project.caseStudyRoute" class="cg-project__link">
+        View Case Study <span class="cg-btn-arrow" aria-hidden="true">→</span>
+      </a>
+      <a *ngIf="project.liveUrl" [href]="project.liveUrl" target="_blank" rel="noopener noreferrer" class="cg-project__link">
+        Visit Live <span class="cg-btn-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,31 @@
+.cg-building__card {
+  padding: 40px;
+}
+
+.cg-building__header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.cg-building__header h3 {
+  color: var(--text-primary);
+}
+
+.cg-building__status {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--brand-gradient);
+  color: #fff;
+}
+
+.cg-building__subtitle {
+  color: var(--text-primary);
+  font-weight: 500;
+  margin: 4px 0 16px;
+}

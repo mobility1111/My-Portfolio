@@ -1,0 +1,61 @@
+<section class="cg-hero">
+  <div class="cg-container cg-hero__grid">
+    <div class="cg-hero__content">
+      <p class="cg-label cg-hero__eyebrow">Software Engineer</p>
+
+      <h1 class="cg-h1">I build software that solves real problems.</h1>
+
+      <p class="cg-hero__name">Chimaobi Godswill</p>
+
+      <p class="cg-body cg-hero__title">
+        Software Engineer &amp; Product Builder
+      </p>
+
+      <p class="cg-body cg-hero__description">
+        I build web, mobile and backend applications using .NET, Angular,
+        .NET MAUI and modern software engineering practices.
+      </p>
+
+      <div class="cg-hero__actions">
+        <a
+          [routerLink]="['/']"
+          fragment="work"
+          class="cg-btn cg-btn-primary">
+          View My Work
+          <span class="cg-btn-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a routerLink="/resume" class="cg-btn cg-btn-secondary">
+          Download Résumé
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="cg-hero__visual" aria-hidden="true">
+      <div class="cg-hero__visual-glow"></div>
+
+      <div class="cg-hero__visual-frame">
+        <img
+          src="assets/images/me.jpeg"
+          alt="Chimaobi Godswill"
+          class="cg-hero__photo"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="cg-container">
+    <div
+      class="cg-hero__tech"
+      role="list"
+      aria-label="Core technologies">
+
+      <app-technology-badge
+        *ngFor="let tech of technologies"
+        [label]="tech">
+      </app-technology-badge>
+
+    </div>
+  </div>
+</section>

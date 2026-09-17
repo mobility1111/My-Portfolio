@@ -1,0 +1,25 @@
+.cg-timeline__item {
+  padding: 32px;
+}
+
+.cg-timeline__item h3 {
+  color: var(--text-primary);
+  margin: 6px 0 2px;
+}
+
+.cg-timeline__company {
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.cg-timeline__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.cg-timeline__all {
+  margin-top: 28px;
+}

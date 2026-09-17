@@ -1,0 +1,23 @@
+<section class="cg-section">
+  <div class="cg-container">
+    <p class="cg-label">Career</p>
+    <h1 class="cg-h1 cg-page-heading">Experience</h1>
+
+    <div class="cg-timeline">
+      <div class="cg-card cg-timeline__item" *ngFor="let exp of experiences">
+        <p class="cg-label">{{ exp.startDate }} — {{ exp.endDate || 'Present' }}</p>
+        <h2 class="cg-h3">{{ exp.role }}</h2>
+        <p class="cg-body cg-timeline__company">{{ exp.company }}</p>
+        <p class="cg-body">{{ exp.description }}</p>
+
+        <ul class="cg-timeline__responsibilities">
+          <li *ngFor="let item of exp.responsibilities">{{ item }}</li>
+        </ul>
+
+        <div class="cg-timeline__tags">
+          <app-technology-badge *ngFor="let tech of exp.technologies" [label]="tech"></app-technology-badge>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

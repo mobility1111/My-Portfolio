@@ -1,0 +1,101 @@
+<article *ngIf="project; else notFound">
+  <section class="cg-section cg-case-hero">
+    <div class="cg-container">
+      <p class="cg-label">{{ project.category }}</p>
+      <h1 class="cg-h1 cg-case-hero__title">{{ project.name }}</h1>
+      <p class="cg-body cg-case-hero__tagline">{{ project.tagline }}</p>
+
+      <div class="cg-case-hero__tags">
+        <app-technology-badge *ngFor="let tech of project.technologies" [label]="tech"></app-technology-badge>
+      </div>
+
+     <div class="cg-case-hero__links">
+  <a *ngIf="project.githubUrl" [href]="project.githubUrl" target="_blank" rel="noopener noreferrer" class="cg-btn cg-btn-secondary">GitHub</a>
+  <a *ngIf="project.liveUrl" [href]="project.liveUrl" target="_blank" rel="noopener noreferrer" class="cg-btn cg-btn-secondary">Live Demo</a>
+</div>
+
+<div class="cg-case-hero__media" *ngIf="project.orientation !== 'portrait'">
+  <img [src]="project.image" [alt]="project.name + ' screenshot'" />
+</div>
+
+<div class="cg-case-hero__gallery" *ngIf="project.orientation === 'portrait' && project.galleryImages">
+  <div class="cg-case-hero__gallery-frame" *ngFor="let img of project.galleryImages">
+    <img [src]="img" [alt]="project.name + ' mobile screen'" />
+  </div>
+</div>
+    </div>
+  </section>
+
+  <section class="cg-section cg-case-block">
+    <div class="cg-container cg-case-block__inner">
+      <h2 class="cg-h2">Overview</h2>
+      <p class="cg-body">{{ project.description }}</p>
+    </div>
+  </section>
+
+  <section class="cg-section cg-case-block" *ngIf="project.problem">
+    <div class="cg-container cg-case-block__inner">
+      <h2 class="cg-h2">Problem</h2>
+      <p class="cg-body">{{ project.problem }}</p>
+    </div>
+  </section>
+
+  <section class="cg-section cg-case-block" *ngIf="project.solution">
+    <div class="cg-container cg-case-block__inner">
+      <h2 class="cg-h2">Solution</h2>
+      <p class="cg-body">{{ project.solution }}</p>
+    </div>
+  </section>
+
+  <section class="cg-section cg-case-block" *ngIf="project.keyFeatures && project.keyFeatures.length">
+    <div class="cg-container cg-case-block__inner">
+      <h2 class="cg-h2">Key Features</h2>
+      <ul class="cg-case-features">
+        <li *ngFor="let feature of project.keyFeatures">{{ feature }}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cg-section cg-case-block" *ngIf="project.architectureSteps && project.architectureSteps.length">
+    <div class="cg-container cg-case-block__inner">
+      <h2 class="cg-h2">Architecture</h2>
+      <div class="cg-architecture">
+        <ng-container *ngFor="let step of project.architectureSteps; let last = last">
+          <div class="cg-architecture__step">
+            <span>{{ step }}</span>
+          </div>
+          <span class="cg-architecture__arrow" aria-hidden="true" *ngIf="!last">↓</span>
+        </ng-container>
+      </div>
+    </div>
+  </section>
+
+  <section class="cg-section cg-case-block" *ngIf="project.challenges && project.challenges.length">
+    <div class="cg-container cg-case-block__inner">
+      <h2 class="cg-h2">Engineering Challenges</h2>
+      <div class="cg-challenges">
+        <div class="cg-card cg-challenges__card" *ngFor="let challenge of project.challenges">
+          <h3 class="cg-h3">{{ challenge.title }}</h3>
+          <p class="cg-body">{{ challenge.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cg-section cg-case-block">
+    <div class="cg-container cg-case-block__inner cg-case-block__nav">
+      <a routerLink="/projects" class="cg-project__link">
+        <span class="cg-btn-arrow" aria-hidden="true">←</span> Back to all projects
+      </a>
+    </div>
+  </section>
+</article>
+
+<ng-template #notFound>
+  <section class="cg-section">
+    <div class="cg-container">
+      <p class="cg-body">Project not found.</p>
+      <a routerLink="/projects" class="cg-project__link">Back to all projects →</a>
+    </div>
+  </section>
+</ng-template>

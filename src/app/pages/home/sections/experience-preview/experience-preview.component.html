@@ -1,0 +1,22 @@
+<section class="cg-section" *ngIf="currentExperience as exp">
+  <div class="cg-container">
+    <app-section-heading heading="Experience"></app-section-heading>
+
+    <div class="cg-card cg-timeline__item">
+      <p class="cg-label">{{ exp.startDate }} — Present</p>
+      <h3 class="cg-h3">{{ exp.role }}</h3>
+      <p class="cg-body cg-timeline__company">{{ exp.company }}</p>
+      <p class="cg-body">{{ exp.description }}</p>
+
+      <div class="cg-timeline__tags">
+        <app-technology-badge *ngFor="let tech of exp.technologies" [label]="tech"></app-technology-badge>
+      </div>
+    </div>
+
+    <div class="cg-timeline__all">
+      <a routerLink="/experience" class="cg-project__link">
+        View Full Experience <span class="cg-btn-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>

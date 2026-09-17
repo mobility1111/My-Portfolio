@@ -1,0 +1,19 @@
+<section class="cg-section cg-building" *ngIf="currentProject as project">
+  <div class="cg-container">
+    <div class="cg-card cg-building__card">
+      <p class="cg-label">Currently Building</p>
+
+      <div class="cg-building__header">
+        <h3 class="cg-h2">{{ project.name }}</h3>
+        <span class="cg-building__status">In Development</span>
+      </div>
+
+      <p class="cg-body cg-building__subtitle">{{ project.category }}</p>
+      <p class="cg-body">{{ project.description }}</p>
+
+      <a [routerLink]="project.caseStudyRoute" class="cg-project__link">
+        View Case Study <span class="cg-btn-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>

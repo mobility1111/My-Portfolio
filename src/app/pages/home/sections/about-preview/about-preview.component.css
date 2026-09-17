@@ -1,0 +1,48 @@
+.cg-about__grid {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+
+.cg-about__text {
+  margin-bottom: 16px;
+}
+
+.cg-about__visual {
+  padding: 36px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-color);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.cg-about__logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.cg-about__traits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.cg-about__traits li {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+@media (min-width: 992px) {
+  .cg-about__grid {
+    grid-template-columns: 1.3fr 0.7fr;
+  }
+}

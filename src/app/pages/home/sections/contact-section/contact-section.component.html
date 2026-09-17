@@ -1,0 +1,67 @@
+<section class="cg-section cg-contact">
+  <div class="cg-container cg-contact__grid">
+    <div>
+      <app-section-heading
+        heading="Let's connect."
+        supportingText="I'm open to software engineering opportunities, remote roles, contract work and interesting product collaborations."
+      ></app-section-heading>
+
+      <ul class="cg-contact__methods">
+        <li>
+          <span class="cg-label">Email</span>
+          <a [href]="'mailto:' + email">{{ email }}</a>
+        </li>
+        <li>
+          <span class="cg-label">WhatsApp</span>
+          <a [href]="whatsappLink" target="_blank" rel="noopener noreferrer">{{ phoneDisplay }}</a>
+        </li>
+        <li>
+          <span class="cg-label">LinkedIn</span>
+          <a [href]="linkedinUrl" target="_blank" rel="noopener noreferrer">View Profile</a>
+        </li>
+        <li>
+          <span class="cg-label">GitHub</span>
+          <a [href]="githubUrl" target="_blank" rel="noopener noreferrer">View Profile</a>
+        </li>
+      </ul>
+    </div>
+
+    <form class="cg-card cg-contact__form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="cg-field">
+        <label for="name">Name</label>
+        <input id="name" type="text" formControlName="name" [attr.aria-invalid]="f.name.invalid && f.name.touched" />
+        <p class="cg-field__error" *ngIf="f.name.invalid && f.name.touched">Please enter your name.</p>
+      </div>
+
+      <div class="cg-field">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" [attr.aria-invalid]="f.email.invalid && f.email.touched" />
+        <p class="cg-field__error" *ngIf="f.email.invalid && f.email.touched">Please enter a valid email address.</p>
+      </div>
+
+      <div class="cg-field">
+        <label for="subject">Subject</label>
+        <input id="subject" type="text" formControlName="subject" [attr.aria-invalid]="f.subject.invalid && f.subject.touched" />
+        <p class="cg-field__error" *ngIf="f.subject.invalid && f.subject.touched">Please enter a subject.</p>
+      </div>
+
+      <div class="cg-field">
+        <label for="message">Message</label>
+        <textarea id="message" rows="5" formControlName="message" [attr.aria-invalid]="f.message.invalid && f.message.touched"></textarea>
+        <p class="cg-field__error" *ngIf="f.message.invalid && f.message.touched">Message should be at least 10 characters.</p>
+      </div>
+
+      <button type="submit" class="cg-btn cg-btn-primary" [disabled]="state() === 'submitting'">
+        <span *ngIf="state() === 'submitting'; else sendLabel">Sending…</span>
+        <ng-template #sendLabel>Send Message <span class="cg-btn-arrow" aria-hidden="true">→</span></ng-template>
+      </button>
+
+      <p class="cg-contact__status cg-contact__status--success" role="status" *ngIf="state() === 'success'">
+        Thanks — your message has been sent. I'll get back to you soon.
+      </p>
+      <p class="cg-contact__status cg-contact__status--error" role="status" *ngIf="state() === 'error'">
+        Something went wrong sending your message. Please try again, or reach out directly by email or WhatsApp above.
+      </p>
+    </form>
+  </div>
+</section>

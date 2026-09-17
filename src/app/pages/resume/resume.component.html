@@ -1,0 +1,29 @@
+<section class="cg-section">
+  <div class="cg-container cg-resume-page">
+    <p class="cg-label">Résumé</p>
+    <h1 class="cg-h1 cg-page-heading">Looking for a software engineer?</h1>
+    <p class="cg-body cg-resume-page__subtitle">Let's build something useful.</p>
+
+    <div class="cg-card cg-resume-page__card">
+      <img
+        src="assets/images/logo121.png"
+        alt="CG"
+        class="cg-resume-page__logo"
+      />
+      <p class="cg-body">
+        Full Stack Software Engineer with 5 years of experience building complete web and mobile
+        applications using Angular, C#, .NET and SQL Server.
+      </p>
+      <a [href]="resumePath" download class="cg-btn cg-btn-primary">Download Résumé (PDF)</a>
+    </div>
+
+    <div class="cg-resume-page__summary">
+      <h2 class="cg-h3">Quick Summary</h2>
+      <ul class="cg-resume-page__list">
+        <li *ngFor="let category of skillCategories">
+          <strong>{{ category.title }}:</strong> {{ category.skills.join(', ') }}
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

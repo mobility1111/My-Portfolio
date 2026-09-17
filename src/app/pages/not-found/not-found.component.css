@@ -1,0 +1,23 @@
+.cg-not-found {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+}
+
+.cg-not-found__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.cg-not-found__code {
+  font-size: 4rem;
+  font-weight: 800;
+  margin: 0;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

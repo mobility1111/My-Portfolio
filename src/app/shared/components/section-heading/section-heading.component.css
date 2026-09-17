@@ -1,0 +1,14 @@
+.cg-section-heading {
+  max-width: 640px;
+  margin-bottom: 48px;
+}
+
+.cg-section-heading--center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.cg-section-heading__support {
+  margin-top: 14px;
+}

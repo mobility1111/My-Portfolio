@@ -1,0 +1,30 @@
+.cg-resume-cta__card {
+  border-radius: var(--radius-2xl);
+  padding: 64px 32px;
+  text-align: center;
+  background: var(--brand-gradient);
+  color: #fff;
+}
+
+.cg-resume-cta__card .cg-body {
+  color: rgba(255, 255, 255, 0.86);
+  margin: 12px 0 28px;
+}
+
+.cg-resume-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+}
+
+.cg-resume-cta__card .cg-btn-primary {
+  background: #fff;
+  color: var(--brand-primary);
+  box-shadow: none;
+}
+
+.cg-resume-cta__card .cg-btn-secondary {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+}

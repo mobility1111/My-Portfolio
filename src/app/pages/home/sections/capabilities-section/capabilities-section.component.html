@@ -1,0 +1,35 @@
+<section class="cg-section">
+  <div class="cg-container">
+    <app-section-heading
+      heading="I build more than code."
+      supportingText="From business platforms to mobile applications, I build complete software products from idea to implementation."
+    ></app-section-heading>
+
+    <div class="cg-capabilities__grid">
+      <div
+        class="cg-card cg-capabilities__card"
+        appRevealOnScroll
+        *ngFor="let cap of capabilities; let i = index">
+
+        <span class="cg-capabilities__index">
+          {{ '0' + (i + 1) }}
+        </span>
+
+        <h3 class="cg-h3">{{ cap.title }}</h3>
+
+        <p class="cg-body">
+          {{ cap.description }}
+        </p>
+
+        <div class="cg-capabilities__tags">
+          <app-technology-badge
+            *ngFor="let tech of cap.technologies"
+            [label]="tech">
+          </app-technology-badge>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+

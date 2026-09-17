@@ -1,0 +1,112 @@
+<header
+  class="cg-navbar"
+  [class.cg-navbar--scrolled]="isScrolled()"
+>
+  <div class="cg-container cg-navbar__inner">
+
+    <!-- Brand -->
+    <a
+      routerLink="/"
+      class="cg-navbar__brand"
+      (click)="closeMenu()"
+    >
+      <img
+        src="assets/images/logo121.png"
+        alt="CG"
+        class="cg-navbar__logo"
+      />
+
+      <span class="cg-navbar__name">
+        Chimaobi Godswill
+      </span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav
+      class="cg-navbar__links"
+      aria-label="Primary"
+    >
+      <a
+        *ngFor="let link of links"
+        [routerLink]="['/']"
+        [fragment]="link.fragment"
+        class="cg-navbar__link"
+      >
+        {{ link.label }}
+      </a>
+
+      <a
+        routerLink="/resume"
+        class="cg-navbar__link cg-navbar__link--resume"
+        routerLinkActive="cg-navbar__link--active"
+      >
+        Résumé
+      </a>
+    </nav>
+
+    <!-- Navbar Actions -->
+    <div class="cg-navbar__actions">
+
+      <!-- Theme Toggle -->
+      <app-theme-toggle></app-theme-toggle>
+
+      <!-- Mobile Menu Button -->
+      <button
+        type="button"
+        class="cg-navbar__burger"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="isMenuOpen()"
+        aria-label="Toggle navigation menu"
+        aria-controls="cg-mobile-menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <div
+    *ngIf="isMenuOpen()"
+    id="cg-mobile-menu"
+    class="cg-navbar__mobile"
+  >
+
+    <a
+      *ngFor="let link of links"
+      [routerLink]="['/']"
+      [fragment]="link.fragment"
+      class="cg-navbar__mobile-link"
+      (click)="closeMenu()"
+    >
+      {{ link.label }}
+    </a>
+
+    <a
+      routerLink="/resume"
+      class="cg-navbar__mobile-link"
+      (click)="closeMenu()"
+    >
+      Résumé
+    </a>
+
+    <a
+      routerLink="/contact"
+      class="cg-navbar__mobile-link"
+      (click)="closeMenu()"
+    >
+      Contact
+    </a>
+
+    <a
+      routerLink="/resume"
+      class="cg-btn cg-btn-primary cg-navbar__mobile-cta"
+      (click)="closeMenu()"
+    >
+      Download Résumé
+    </a>
+
+  </div>
+</header>

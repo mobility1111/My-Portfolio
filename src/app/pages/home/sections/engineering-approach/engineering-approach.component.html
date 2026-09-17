@@ -1,0 +1,18 @@
+<section class="cg-section cg-approach">
+  <div class="cg-container">
+    <app-section-heading heading="How I approach software"></app-section-heading>
+
+    <div class="cg-approach__row">
+      <div class="cg-approach__stage" *ngFor="let stage of stages; let last = last">
+        <div class="cg-approach__marker">
+          <span class="cg-approach__number">{{ stage.number }}</span>
+          <span class="cg-approach__line" aria-hidden="true" *ngIf="!last"></span>
+        </div>
+        <div>
+          <h3 class="cg-h3">{{ stage.title }}</h3>
+          <p class="cg-body">{{ stage.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

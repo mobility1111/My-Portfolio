@@ -1,0 +1,58 @@
+.cg-page-about {
+  max-width: 760px;
+}
+
+.cg-page-about__heading {
+  margin: 12px 0 28px;
+}
+
+.cg-page-about__body {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.cg-page-about__traits {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  background: var(--surface);
+  margin-bottom: 40px;
+}
+
+.cg-page-about__logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.cg-page-about__traits ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.cg-page-about__traits li {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.cg-page-about__education h2 {
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.cg-page-about__education-school {
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-bottom: 2px;
+}

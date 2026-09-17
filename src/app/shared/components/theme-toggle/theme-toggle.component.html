@@ -1,0 +1,24 @@
+<button
+  type="button"
+  class="cg-theme-toggle"
+  (click)="themeService.toggle()"
+  [attr.aria-label]="
+    themeService.theme() === 'dark'
+      ? 'Switch to light mode'
+      : 'Switch to dark mode'
+  "
+>
+  <span
+    *ngIf="themeService.theme() === 'dark'"
+    aria-hidden="true"
+  >
+    ☀
+  </span>
+
+  <span
+    *ngIf="themeService.theme() !== 'dark'"
+    aria-hidden="true"
+  >
+    ☾
+  </span>
+</button>

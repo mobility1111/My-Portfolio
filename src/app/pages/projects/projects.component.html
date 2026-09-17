@@ -1,0 +1,26 @@
+<section class="cg-section">
+  <div class="cg-container">
+    <p class="cg-label">Work</p>
+    <h1 class="cg-h1 cg-page-heading">All Projects</h1>
+    <p class="cg-body cg-page-support">A selection of products and systems I've designed and built.</p>
+
+    <div class="cg-projects__filters" role="tablist" aria-label="Filter projects by category">
+      <button
+        type="button"
+        class="cg-filter"
+        *ngFor="let filter of filters"
+        [class.cg-filter--active]="activeFilter === filter"
+        (click)="setFilter(filter)"
+        role="tab"
+        [attr.aria-selected]="activeFilter === filter"
+      >
+        {{ filter }}
+      </button>
+    </div>
+
+    <div class="cg-projects__list">
+      <app-project-card *ngFor="let project of filteredProjects" [project]="project"></app-project-card>
+      <p class="cg-body" *ngIf="filteredProjects.length === 0">No projects match this filter yet.</p>
+    </div>
+  </div>
+</section>
