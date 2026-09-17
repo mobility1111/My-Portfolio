@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { SectionHeadingComponent } from 'src/app/shared/components/section-heading/section-heading.component';
-import { TechnologyBadgeComponent } from 'src/app/shared/components/technology-badge/technology-badge.component';
-import { RevealOnScrollDirective } from 'src/app/shared/directives/reveal-on-scroll.directive';
+import { SectionHeadingComponent } from '../../../../shared/components/section-heading/section-heading.component';
+import { TechnologyBadgeComponent } from '../../../../shared/components/technology-badge/technology-badge.component';
+import { RevealOnScrollDirective } from '../../../../shared/directives/reveal-on-scroll.directive';
 
 interface Capability {
   title: string;
@@ -13,12 +13,11 @@ interface Capability {
 @Component({
   selector: 'app-capabilities-section',
   standalone: true,
-   imports: [SectionHeadingComponent, TechnologyBadgeComponent, RevealOnScrollDirective],
+  imports: [CommonModule, SectionHeadingComponent, TechnologyBadgeComponent, RevealOnScrollDirective],
   templateUrl: './capabilities-section.component.html',
   styleUrls: ['./capabilities-section.component.css']
 })
 export class CapabilitiesSectionComponent {
-
   readonly capabilities: Capability[] = [
     {
       title: 'Web Applications',
@@ -30,16 +29,15 @@ export class CapabilitiesSectionComponent {
       description: 'Secure APIs and business systems designed to support reliable applications and real-world business requirements.',
       technologies: ['C#', '.NET', 'ASP.NET Core', 'Entity Framework Core', 'SQL Server']
     },
-    {
-      title: 'Mobile Applications',
-      description: 'Cross-platform mobile applications designed for real users and real operating environments.',
-      technologies: ['.NET MAUI', 'REST APIs', 'Android']
-    },
+  {
+  title: 'Mobile Applications',
+  description: 'Cross-platform mobile applications designed for real users and real operating environments.',
+  technologies: ['.NET MAUI', 'REST APIs', 'Android', 'iOS', 'Windows']
+},
     {
       title: 'Real-Time Systems',
       description: 'Live tracking, notifications and real-time communication for connected applications.',
       technologies: ['SignalR', 'APIs', 'Real-Time Communication']
     }
   ];
-
 }
