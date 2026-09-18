@@ -1,6 +1,10 @@
 ﻿<article class="cg-project" [class.cg-project--reversed]="reversed" appRevealOnScroll>
-  <a [routerLink]="project.caseStudyRoute" class="cg-project__media">
-    <img [src]="project.image" [alt]="project.name" loading="lazy" class="cg-project__image" [class.cg-project__image--portrait]="project.orientation === 'portrait'" />
+  <a
+    [routerLink]="project.caseStudyRoute"
+    class="cg-project__media"
+    [class.cg-project__media--portrait]="project.orientation === 'portrait'"
+  >
+    <img [src]="project.image" [alt]="project.name" loading="lazy" class="cg-project__image" />
     <span *ngIf="project.status === 'in-development'" class="cg-project__status">In Development</span>
   </a>
 
