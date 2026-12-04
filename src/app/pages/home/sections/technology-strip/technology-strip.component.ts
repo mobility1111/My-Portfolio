@@ -1,4 +1,3 @@
-
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -15,9 +14,10 @@ export class TechnologyStripComponent {
     'ASP.NET Core',
     'Angular',
     '.NET MAUI',
+    'Python',
+    'FastAPI',
     'SQL Server',
     'REST APIs',
     'SignalR'
   ];
 }
-

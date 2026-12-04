@@ -56,3 +56,61 @@
   font-weight: 600;
   margin-bottom: 2px;
 }
+
+.cg-page-about__facts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.cg-page-about__fact {
+  display: grid;
+  gap: 4px;
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  background: var(--surface);
+}
+
+.cg-page-about__fact strong {
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+.cg-page-about__leadership {
+  margin-top: 40px;
+}
+
+.cg-page-about__leadership h2 {
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.cg-page-about__leadership-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.cg-page-about__item {
+  padding: 22px 24px;
+}
+
+.cg-page-about__item p {
+  margin: 0;
+}
+
+.cg-page-about__education .cg-page-about__item {
+  margin-top: 4px;
+}
+
+@media (min-width: 640px) {
+  .cg-page-about__facts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cg-page-about__leadership-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

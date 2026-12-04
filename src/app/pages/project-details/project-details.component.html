@@ -9,20 +9,22 @@
         <app-technology-badge *ngFor="let tech of project.technologies" [label]="tech"></app-technology-badge>
       </div>
 
-     <div class="cg-case-hero__links">
-  <a *ngIf="project.githubUrl" [href]="project.githubUrl" target="_blank" rel="noopener noreferrer" class="cg-btn cg-btn-secondary">GitHub</a>
-  <a *ngIf="project.liveUrl" [href]="project.liveUrl" target="_blank" rel="noopener noreferrer" class="cg-btn cg-btn-secondary">Live Demo</a>
-</div>
+      <div class="cg-case-hero__links">
+        <a *ngIf="project.githubUrl" [href]="project.githubUrl" target="_blank" rel="noopener noreferrer"
+          class="cg-btn cg-btn-secondary">GitHub</a>
+        <a *ngIf="project.liveUrl" [href]="project.liveUrl" target="_blank" rel="noopener noreferrer"
+          class="cg-btn cg-btn-secondary">Live Demo</a>
+      </div>
 
-<div class="cg-case-hero__media" *ngIf="project.orientation !== 'portrait'">
-  <img [src]="project.image" [alt]="project.name + ' screenshot'" />
-</div>
+      <div class="cg-case-hero__media" *ngIf="project.orientation !== 'portrait' && project.image">
+        <img [src]="project.image" [alt]="project.name + ' screenshot'" />
+      </div>
 
-<div class="cg-case-hero__gallery" *ngIf="project.orientation === 'portrait' && project.galleryImages">
-  <div class="cg-case-hero__gallery-frame" *ngFor="let img of project.galleryImages">
-    <img [src]="img" [alt]="project.name + ' mobile screen'" />
-  </div>
-</div>
+      <div class="cg-case-hero__gallery" *ngIf="project.orientation === 'portrait' && project.galleryImages">
+        <div class="cg-case-hero__gallery-frame" *ngFor="let img of project.galleryImages">
+          <img [src]="img" [alt]="project.name + ' mobile screen'" />
+        </div>
+      </div>
     </div>
   </section>
 
@@ -30,6 +32,10 @@
     <div class="cg-container cg-case-block__inner">
       <h2 class="cg-h2">Overview</h2>
       <p class="cg-body">{{ project.description }}</p>
+      <p class="cg-case-notice" *ngIf="project.notice">
+        <span aria-hidden="true">ⓘ</span>
+        <span>{{ project.notice }}</span>
+      </p>
     </div>
   </section>
 
@@ -44,6 +50,28 @@
     <div class="cg-container cg-case-block__inner">
       <h2 class="cg-h2">Solution</h2>
       <p class="cg-body">{{ project.solution }}</p>
+    </div>
+  </section>
+
+  <section class="cg-section cg-case-block" *ngIf="project.gallery && project.gallery.length">
+    <div class="cg-container">
+      <h2 class="cg-h2 cg-screens__heading">Screens</h2>
+
+      <div class="cg-screens__group" *ngFor="let group of project.gallery">
+        <h3 class="cg-h3 cg-screens__title">{{ group.title }}</h3>
+
+        <div class="cg-screens__grid" *ngIf="group.orientation === 'landscape'">
+          <figure class="cg-screens__shot" *ngFor="let img of group.images">
+            <img [src]="img" [alt]="project.name + ' ' + group.title" loading="lazy" />
+          </figure>
+        </div>
+
+        <div class="cg-case-hero__gallery" *ngIf="group.orientation === 'portrait'">
+          <div class="cg-case-hero__gallery-frame" *ngFor="let img of group.images">
+            <img [src]="img" [alt]="project.name + ' ' + group.title" loading="lazy" />
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 

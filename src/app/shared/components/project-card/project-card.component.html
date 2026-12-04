@@ -1,10 +1,14 @@
 ﻿<article class="cg-project" [class.cg-project--reversed]="reversed" appRevealOnScroll>
-  <a
-    [routerLink]="project.caseStudyRoute"
-    class="cg-project__media"
-    [class.cg-project__media--portrait]="project.orientation === 'portrait'"
-  >
-    <img [src]="project.image" [alt]="project.name" loading="lazy" class="cg-project__image" />
+  <a [routerLink]="project.caseStudyRoute" class="cg-project__media"
+    [class.cg-project__media--portrait]="project.orientation === 'portrait'">
+    <img *ngIf="project.image as img; else noImage" [src]="img" [alt]="project.name" loading="lazy"
+      class="cg-project__image" />
+    <ng-template #noImage>
+      <div class="cg-project__placeholder">
+        <span class="cg-project__placeholder-mark">{{ project.name.charAt(0) }}</span>
+        <span>{{ project.name }}</span>
+      </div>
+    </ng-template>
     <span *ngIf="project.status === 'in-development'" class="cg-project__status">In Development</span>
   </a>
 
@@ -21,7 +25,8 @@
       <a [routerLink]="project.caseStudyRoute" class="cg-project__link">
         View Case Study <span class="cg-btn-arrow" aria-hidden="true">→</span>
       </a>
-      <a *ngIf="project.liveUrl" [href]="project.liveUrl" target="_blank" rel="noopener noreferrer" class="cg-project__link">
+      <a *ngIf="project.liveUrl" [href]="project.liveUrl" target="_blank" rel="noopener noreferrer"
+        class="cg-project__link">
         Visit Live <span class="cg-btn-arrow" aria-hidden="true">↗</span>
       </a>
     </div>

@@ -1,4 +1,3 @@
-
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -17,10 +16,12 @@ import { TechnologyBadgeComponent } from 'src/app/shared/components/technology-b
 })
 export class HeroSectionComponent {
   readonly technologies = [
+    'C#',
     '.NET',
     'ASP.NET Core',
     'Angular',
     '.NET MAUI',
+    'Python',
     'SQL Server',
     'REST APIs',
     'SignalR'

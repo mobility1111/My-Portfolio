@@ -13,7 +13,7 @@ export const routes: Routes = [
   {
     path: '',
     component: HomeComponent,
-    title: 'Chimaobi Godswill | Software Engineer & Product Builder'
+    title: 'Chimaobi Godswill | Full Stack Software Engineer & Product Builder'
   },
   {
     path: 'projects',
@@ -40,7 +40,7 @@ export const routes: Routes = [
     component: SkillsComponent,
     title: 'Skills | Chimaobi Godswill'
   },
-   {
+  {
     path: 'resume',
     component: ResumeComponent,
     title: 'Résumé | Chimaobi Godswill'

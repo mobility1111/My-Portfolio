@@ -1,3 +1,9 @@
+export interface ProjectGalleryGroup {
+  title: string;
+  orientation: 'landscape' | 'portrait';
+  images: string[];
+}
+
 export interface Project {
   id: string;
   name: string;
@@ -5,8 +11,9 @@ export interface Project {
   tagline: string;
   description: string;
   technologies: string[];
-  image: string;
+  image?: string; // optional: projects without screenshots show a styled placeholder
   galleryImages?: string[];
+  gallery?: ProjectGalleryGroup[]; // grouped screenshots (web / mobile) on the case-study page
   orientation?: 'landscape' | 'portrait';
   featured: boolean;
   status?: 'in-development' | 'active';
@@ -14,6 +21,7 @@ export interface Project {
   caseStudyRoute: string;
   githubUrl?: string;
   liveUrl?: string;
+  notice?: string;
   problem?: string;
   solution?: string;
   keyFeatures?: string[];

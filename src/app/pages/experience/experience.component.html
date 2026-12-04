@@ -7,7 +7,9 @@
       <div class="cg-card cg-timeline__item" *ngFor="let exp of experiences">
         <p class="cg-label">{{ exp.startDate }} — {{ exp.endDate || 'Present' }}</p>
         <h2 class="cg-h3">{{ exp.role }}</h2>
-        <p class="cg-body cg-timeline__company">{{ exp.company }}</p>
+        <p class="cg-body cg-timeline__company">
+          {{ exp.company }}<span *ngIf="exp.location"> · {{ exp.location }}</span>
+        </p>
         <p class="cg-body">{{ exp.description }}</p>
 
         <ul class="cg-timeline__responsibilities">
